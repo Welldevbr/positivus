@@ -132,7 +132,7 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICE
 **Welldevbr**
 
 - GitHub: [@Welldevbr](https://github.com/Welldevbr)
-- Email: [seu-email@exemplo.com]
+- Email: [well.devbr@gmail.com]
 
 ## 🙏 Agradecimentos
 
