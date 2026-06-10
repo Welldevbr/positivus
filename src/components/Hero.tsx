@@ -1,0 +1,25 @@
+import Image from "next/image";
+import { Button } from "./ui/button";
+
+import Illustration from "@/assets/images/Illustration.svg";
+
+export function Hero() {
+  return (
+    <div className="w-full flex items-center justify-between mt-24">
+      <div className="space-y-9 max-w-lg">
+        <h2 className="text-6xl font-medium leading-snug">
+          Navigating the digital landscape for success
+        </h2>
+        <p className="text-xl">
+          Our digital marketing agency helps businesses grow and succeed online
+          through a range of services including SEO, PPC, social media
+          marketing, and content creation.
+        </p>
+        <Button variant="dark" className="px-9">
+          Book a consultation
+        </Button>
+      </div>
+      <Image src={Illustration} alt="Hero Image" width={600} height={514} />
+    </div>
+  );
+}
