@@ -1,36 +1,29 @@
 "use client";
 
-import Image from "next/image";
-import Icon from "@/assets/Icon.svg";
-import Link from "next/link";
 import { Button } from "./ui/button";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { MenuIcon, X } from "lucide-react";
+import { NavLink } from "./NavLink";
+import { MobileMenu } from "./MobileMenu";
+import { Logo } from "./Logo";
 
-const navigation = [
-  { name: "About us", href: "/about" },
-  { name: "Services", href: "/" },
-  { name: "Use Cases", href: "/about" },
-  { name: "Pricing", href: "/contact" },
-  { name: "Blog", href: "/blog" },
-];
-
-function NavLink({
-  href,
-  children,
-}: {
+export type NavigationType = {
+  name: string;
   href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <li>
-      <Link href={href}>{children}</Link>
-    </li>
-  );
-}
+};
+
+const navigation: NavigationType[] = [
+  { name: "About us", href: "#about" },
+  { name: "Services", href: "#services" },
+  { name: "Use Cases", href: "#use-cases" },
+  { name: "Pricing", href: "#contact" },
+  { name: "Blog", href: "#blog" },
+];
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -43,19 +36,22 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 z-50 w-full pb-3 px-3 bg-background",
+        "fixed left-0 top-0 z-50 w-full px-4 bg-background",
         "transition-all duration-200 ease-in-out",
-        isScrolled ? "pt-3 border-b border-border" : "pt-14",
+        isScrolled ? "border-b border-border" : "",
       )}
     >
-      <div className="container mx-auto flex items-center justify-between">
-        <Link href="/" className="text-4xl font-medium flex items-center gap-3">
-          <Image src={Icon} alt="Positivus Icon" width={36} height={36} />
-          Positivus
-        </Link>
+      <div
+        className={cn(
+          "container relative z-50 bg-background pb-3 mx-auto flex items-center justify-between",
+          "transition-all duration-200 ease-in-out",
+          isScrolled ? "pt-4" : "pt-14",
+        )}
+      >
+        <Logo />
 
         <nav>
-          <ul className="flex gap-8 items-center">
+          <ul className="hidden md:flex gap-8 items-center">
             {navigation.map((item) => (
               <NavLink key={item.name} href={item.href}>
                 {item.name}
@@ -65,8 +61,18 @@ export function Header() {
               <Button variant="outline">Request a quote</Button>
             </li>
           </ul>
+
+          <Button
+            size="icon"
+            variant="outline"
+            onClick={() => setOpen(!open)}
+            className="md:hidden"
+          >
+            {open ? <X /> : <MenuIcon />}
+          </Button>
         </nav>
       </div>
+      <MobileMenu data={{ open, isScrolled, navigation }} />
     </header>
   );
 }

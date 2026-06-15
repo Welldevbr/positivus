@@ -5,8 +5,8 @@ import Illustration from "@/assets/images/Illustration.svg";
 
 export function Hero() {
   return (
-    <div className="w-full flex items-center justify-between mt-24">
-      <div className="space-y-9 max-w-lg">
+    <div className="w-full flex flex-col md:flex-row items-center justify-between mt-24">
+      <div className="space-y-9 max-w-lg order-2 md:order-1">
         <h2 className="text-6xl font-medium leading-snug">
           Navigating the digital landscape for success
         </h2>

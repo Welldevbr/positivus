@@ -49,7 +49,7 @@ const SERVICES: ServiceType[] = [
 
 export function Services() {
   return (
-    <div className="space-y-20">
+    <div id="services" className="space-y-20">
       <HeadingSection
         title="Services"
         description="At our digital marketing agency, we offer a range of services to help businesses grow and succeed online. These services include:"

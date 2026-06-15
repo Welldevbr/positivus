@@ -20,11 +20,11 @@ export function ServiceCard({
   return (
     <Card
       className={cn(
-        "flex flex-row items-center justify-between w-full p-10 rounded-[40px] border border-b-8 border-gray-950",
+        "flex flex-row items-center justify-between w-full p-10 rounded-[40px] border border-b-8 border-foreground",
         variant === "secondary"
           ? "bg-primary"
           : variant === "dark"
-            ? "bg-gray-950"
+            ? "bg-foreground"
             : "",
       )}
     >
