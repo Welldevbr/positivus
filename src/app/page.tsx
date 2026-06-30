@@ -1,4 +1,11 @@
-import { BrandsCarousel, Footer, Header, Hero, Services } from "@/components";
+import {
+  BrandsCarousel,
+  Footer,
+  Header,
+  Hero,
+  LetsMake,
+  Services,
+} from "@/components";
 
 export default function Home() {
   return (
@@ -8,6 +15,7 @@ export default function Home() {
         <Hero />
         <BrandsCarousel />
         <Services />
+        <LetsMake />
       </main>
       <Footer />
     </div>

@@ -8,16 +8,17 @@ interface MobileMenuProps {
     open: boolean;
     isScrolled: boolean;
     navigation: NavigationType[];
+    setOpen(value: boolean): void;
   };
 }
 
 export function MobileMenu({
-  data: { open, isScrolled, navigation },
+  data: { open, isScrolled, navigation, setOpen },
 }: MobileMenuProps) {
   return (
     <div
       className={cn(
-        "absolute left-0 z-30 w-full p-6 bg-white border-b md:hidden",
+        "absolute left-0 z-30 w-full p-6 bg-white border-b lg:hidden",
         "transition-all ease-in-out duration-300",
         isScrolled ? "top-18" : "top-28",
         open
@@ -27,9 +28,13 @@ export function MobileMenu({
     >
       <ul className="flex flex-col justify-center gap-8 ">
         {navigation.map((item) => (
-          <NavLink key={item.name} href={item.href}>
-            {item.name}
-          </NavLink>
+          <button
+            key={item.name}
+            onClick={() => setOpen(false)}
+            className="w-fit"
+          >
+            <NavLink href={item.href}>{item.name}</NavLink>
+          </button>
         ))}
         <li>
           <Button variant="outline">Request a quote</Button>

@@ -54,7 +54,7 @@ export function Services() {
         title="Services"
         description="At our digital marketing agency, we offer a range of services to help businesses grow and succeed online. These services include:"
       />
-      <ul className="grid grid-cols-2 gap-14">
+      <ul className="grid lg:grid-cols-2 gap-14">
         {SERVICES.map((service) => (
           <ServiceCard key={service.title} data={{ ...service }} />
         ))}

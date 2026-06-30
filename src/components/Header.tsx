@@ -36,7 +36,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed left-0 top-0 z-50 w-full px-4 bg-background",
+        "fixed left-0 top-0 z-50 w-full bg-background",
         "transition-all duration-200 ease-in-out",
         isScrolled ? "border-b border-border" : "",
       )}
@@ -51,7 +51,7 @@ export function Header() {
         <Logo />
 
         <nav>
-          <ul className="hidden md:flex gap-8 items-center">
+          <ul className="hidden lg:flex gap-8 items-center">
             {navigation.map((item) => (
               <NavLink key={item.name} href={item.href}>
                 {item.name}
@@ -66,13 +66,13 @@ export function Header() {
             size="icon"
             variant="outline"
             onClick={() => setOpen(!open)}
-            className="md:hidden"
+            className="lg:hidden"
           >
             {open ? <X /> : <MenuIcon />}
           </Button>
         </nav>
       </div>
-      <MobileMenu data={{ open, isScrolled, navigation }} />
+      <MobileMenu data={{ open, isScrolled, navigation, setOpen }} />
     </header>
   );
 }

@@ -25,10 +25,10 @@ const contacts = [
 
 function FooterHeader() {
   return (
-    <header className="flex-1 flex items-center justify-between mb-2.5">
+    <header className="flex-1 flex flex-col gap-8 justify-between mb-2.5 lg:flex-row lg:items-center">
       <Logo variant="dark" />
 
-      <ul className="hidden md:flex gap-8 items-center">
+      <ul className="flex flex-col gap-4 lg:gap-8 lg:flex-row lg:items-center">
         {navigation.map((item) => (
           <NavLink key={item.name} href={item.href} variant="dark">
             {item.name}
@@ -51,7 +51,7 @@ function FooterHeader() {
 
 function FooterContent() {
   return (
-    <main className="flex items-center justify-between">
+    <main className="flex flex-col gap-8 justify-between lg:flex-row lg:items-center">
       <div className="flex-1 space-y-7">
         <h4 className="text-lg w-fit leading-tight font-medium bg-primary px-2 rounded-sm">
           Contact us:
@@ -69,7 +69,7 @@ function FooterContent() {
 
       <form
         action=""
-        className="flex-1 p-14 rounded-2xl flex items-center gap-5 bg-[#292A32]"
+        className="flex flex-col h-fit rounded-2xl gap-5 lg:flex-1 lg:bg-[#292A32] lg:flex-row lg:items-center lg:p-14"
       >
         <Input placeholder="Email" className="flex-1" />
         <Button type="submit" size="lg" className="flex-1">
@@ -82,7 +82,7 @@ function FooterContent() {
 
 export function Footer() {
   return (
-    <footer className="container flex flex-col gap-12.5 bg-foreground w-full rounded-t-[40px] p-15">
+    <footer className="flex flex-col gap-12.5 px-10 py-12 bg-foreground w-full rounded-t-[40px] lg:p-15">
       <FooterHeader />
       <FooterContent />
       <div className="border-t border-white pt-12.5 flex gap-10">
